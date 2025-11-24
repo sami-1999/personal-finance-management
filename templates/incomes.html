@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+
+{% block title %}Income - Personal Finance Manager{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="fas fa-plus-circle me-2 text-success"></i>Income</h2>
+                <a href="{{ url_for('add_income') }}" class="btn btn-success">
+                    <i class="fas fa-plus me-2"></i>Add Income
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-filter me-2"></i>Filters</h5>
+                </div>
+                <div class="card-body">
+                    <form method="GET" class="row g-3">
+                        <div class="col-md-3">
+                            <label for="category" class="form-label">Category</label>
+                            <select name="category" id="category" class="form-select">
+                                <option value="">All Categories</option>
+                                {% for category in categories %}
+                                <option value="{{ category.id }}" 
+                                    {% if request.args.get('category') == category.id|string %}selected{% endif %}>
+                                    {{ category.name }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="date_from" class="form-label">From Date</label>
+                            <input type="date" name="date_from" id="date_from" class="form-control"
+                                value="{{ request.args.get('date_from', '') }}">
+                        </div>
+                        <div class="col-md-3">
+                            <label for="date_to" class="form-label">To Date</label>
+                            <input type="date" name="date_to" id="date_to" class="form-control"
+                                value="{{ request.args.get('date_to', '') }}">
+                        </div>
+                        <div class="col-md-3 d-flex align-items-end">
+                            <div class="btn-group w-100" role="group">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-search me-1"></i>Filter
+                                </button>
+                                <a href="{{ url_for('incomes') }}" class="btn btn-outline-secondary">
+                                    <i class="fas fa-times me-1"></i>Clear
+                                </a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Income List -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Income Records</h5>
+                </div>
+                <div class="card-body">
+                    {% if incomes.items %}
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Description</th>
+                                        <th>Category</th>
+                                        <th class="text-end">Amount</th>
+                                        <th class="text-center">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for income in incomes.items %}
+                                    <tr>
+                                        <td>
+                                            <span class="fw-semibold">{{ income.date.strftime('%Y-%m-%d') }}</span>
+                                            <br>
+                                            <small class="text-muted">{{ income.date.strftime('%A') }}</small>
+                                        </td>
+                                        <td>
+                                            <div>
+                                                {% if income.description %}
+                                                    {{ income.description }}
+                                                {% else %}
+                                                    <em class="text-muted">No description</em>
+                                                {% endif %}
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span class="badge rounded-pill" style="background-color: {{ income.category.color }}; color: white;">
+                                                {{ income.category.name }}
+                                            </span>
+                                        </td>
+                                        <td class="text-end">
+                                            <span class="fw-bold text-success">+${{ "%.2f"|format(income.amount) }}</span>
+                                        </td>
+                                        <td class="text-center">
+                                            <div class="btn-group btn-group-sm" role="group">
+                                                <form method="POST" action="{{ url_for('delete_income', income_id=income.id) }}" 
+                                                      onsubmit="return confirm('Are you sure you want to delete this income?')" class="d-inline">
+                                                    <button type="submit" class="btn btn-outline-danger btn-sm">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Pagination -->
+                        {% if incomes.pages > 1 %}
+                        <nav aria-label="Income pagination">
+                            <ul class="pagination justify-content-center">
+                                {% if incomes.has_prev %}
+                                    <li class="page-item">
+                                        <a class="page-link" href="{{ url_for('incomes', page=incomes.prev_num, 
+                                            category=request.args.get('category'), 
+                                            date_from=request.args.get('date_from'),
+                                            date_to=request.args.get('date_to')) }}">
+                                            <i class="fas fa-chevron-left"></i>
+                                        </a>
+                                    </li>
+                                {% endif %}
+
+                                {% for page_num in incomes.iter_pages() %}
+                                    {% if page_num %}
+                                        {% if page_num != incomes.page %}
+                                            <li class="page-item">
+                                                <a class="page-link" href="{{ url_for('incomes', page=page_num,
+                                                    category=request.args.get('category'), 
+                                                    date_from=request.args.get('date_from'),
+                                                    date_to=request.args.get('date_to')) }}">
+                                                    {{ page_num }}
+                                                </a>
+                                            </li>
+                                        {% else %}
+                                            <li class="page-item active">
+                                                <span class="page-link">{{ page_num }}</span>
+                                            </li>
+                                        {% endif %}
+                                    {% else %}
+                                        <li class="page-item disabled">
+                                            <span class="page-link">…</span>
+                                        </li>
+                                    {% endif %}
+                                {% endfor %}
+
+                                {% if incomes.has_next %}
+                                    <li class="page-item">
+                                        <a class="page-link" href="{{ url_for('incomes', page=incomes.next_num,
+                                            category=request.args.get('category'), 
+                                            date_from=request.args.get('date_from'),
+                                            date_to=request.args.get('date_to')) }}">
+                                            <i class="fas fa-chevron-right"></i>
+                                        </a>
+                                    </li>
+                                {% endif %}
+                            </ul>
+                        </nav>
+                        {% endif %}
+
+                    {% else %}
+                        <div class="text-center text-muted py-5">
+                            <i class="fas fa-inbox fa-4x mb-3"></i>
+                            <h4>No income found</h4>
+                            <p>Start tracking your income by adding your first income record.</p>
+                            <a href="{{ url_for('add_income') }}" class="btn btn-success">
+                                <i class="fas fa-plus me-2"></i>Add Your First Income
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

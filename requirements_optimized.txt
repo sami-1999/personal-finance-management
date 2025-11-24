@@ -1,0 +1,48 @@
+# Optimized requirements for Personal Finance Application
+# Core Flask framework and extensions
+Flask==3.0.0
+Flask-Login==0.6.3
+Flask-SQLAlchemy==3.1.1
+Flask-WTF==1.2.1
+WTForms==3.1.1
+Werkzeug==3.0.1
+
+# Database
+SQLAlchemy==2.0.23
+PyMySQL==1.1.0
+
+# Data visualization and analysis
+matplotlib==3.8.2
+plotly==5.17.0
+pandas==2.1.4
+numpy==1.26.2
+
+# Machine learning
+scikit-learn==1.3.2
+
+# Security and validation
+email-validator==2.1.0
+cryptography==41.0.8
+
+# Production server (optional)
+gunicorn==21.2.0
+
+# Development dependencies (optional)
+flask-shell-ipython==1.4.0
+
+# Environment configuration
+python-dotenv==1.0.0
+
+# Database connectors (optional - choose based on your database)
+# mysql-connector-python==8.2.0  # For MySQL
+# psycopg2-binary==2.9.9  # For PostgreSQL
+
+# Testing (development only)
+pytest==7.4.3
+pytest-flask==1.3.0
+coverage==7.3.2
+
+# Code quality (development only)
+black==23.11.0
+flake8==6.1.0
+mypy==1.7.1
