@@ -1,355 +1,311 @@
-# 🏦 AI-Powered Personal Finance Manager
+# Personal Finance Management System
 
-## 📋 **Project Overview**
+A comprehensive web-based personal finance management application built with Flask and MySQL. This system helps users track their income and expenses, visualize financial data, and get AI-powered spending predictions.
 
-A complete Python-based web application for personal finance management with **Machine Learning expense prediction**. Built with Flask, MySQL, and Scikit-learn for intelligent financial insights.
+## 🎯 Project Overview
 
----
+This is a Final Year Project (FYP) that provides a complete solution for personal finance management with features including:
+- User authentication and authorization
+- Income and expense tracking
+- Category-based transaction management
+- Interactive dashboard with charts and visualizations
+- Monthly and yearly financial reports
+- Machine Learning-based expense predictions
+- Data export functionality (CSV)
+- Responsive web interface
 
-## 🚀 **Features**
+## 🛠️ Technologies Used
 
-### ✅ **Core Features:**
-- **User Authentication** - Secure login/registration system
-- **Expense & Income Management** - Add, Edit, Delete, View transactions
-- **Smart Categorization** - Food, Transport, Bills, Healthcare, etc.
-- **Interactive Dashboard** - Real-time financial overview
-- **Professional Reports** - Monthly and yearly analysis
-- **CSV Data Export** - Download your financial data
+### Backend
+- **Python 3.10+**
+- **Flask** - Web framework
+- **SQLAlchemy** - ORM for database operations
+- **Flask-Login** - User session management
+- **PyMySQL** - MySQL database connector
 
-### 🧠 **AI/ML Features:**
-- **Expense Prediction** - ML-powered next month expense forecasting
-- **Trend Analysis** - Category-wise spending patterns
-- **Smart Insights** - Data-driven financial recommendations
+### Frontend
+- **HTML5/CSS3** - Structure and styling
+- **JavaScript** - Client-side interactivity
+- **Chart.js** - Data visualizations
+- **Bootstrap** - Responsive design
 
-### 🎨 **Design:**
-- **Professional UI** - Corporate-grade design with Inter & Poppins fonts
-- **Responsive Design** - Works on desktop, tablet, and mobile
-- **Interactive Charts** - Beautiful data visualizations
+### Database
+- **MySQL** - Relational database management
 
----
+### Machine Learning
+- **Scikit-learn** - Expense prediction model
+- **NumPy** - Numerical computations
 
-## 🛠️ **Technology Stack**
+## 📋 Prerequisites
 
-| Component | Technology |
-|-----------|------------|
-| **Backend** | Python Flask |
-| **Database** | MySQL |
-| **Frontend** | HTML5, CSS3, JavaScript, Bootstrap |
-| **Machine Learning** | Scikit-learn, NumPy |
-| **Authentication** | Flask-Login |
-| **Database ORM** | SQLAlchemy |
+Before running this application, ensure you have the following installed:
 
----
+1. **Python 3.10 or higher**
+2. **MySQL Server** (version 5.7 or higher)
+3. **pip** (Python package manager)
 
-## 📦 **Installation & Setup**
+## ⚙️ Installation & Setup
 
-### **Pre-requisites:**
-- Python 3.8+ installed
-- MySQL Server installed and running
-- Git (for cloning)
-
-### **Step 1: Clone Repository**
+### Step 1: Clone/Extract the Project
 ```bash
-git clone https://github.com/yourusername/personal-finance-app.git
-cd personal-finance-app
+cd personal-finance-management
 ```
 
-### **Step 2: Create Virtual Environment**
+### Step 2: Install Dependencies
 ```bash
-# Windows
-python -m venv finance_env
-finance_env\Scripts\activate
-
-# Linux/Mac
-python3 -m venv finance_env
-source finance_env/bin/activate
+pip install -r requirements.txt
 ```
 
-### **Step 3: Install Dependencies**
+### Step 3: Database Configuration
+
+1. **Create MySQL Database:**
+   - Start your MySQL server
+   - The database will be created automatically by the setup script
+
+2. **Configure Environment Variables:**
+   - Edit the `.env` file in the root directory
+   - Update the following variables if needed:
+   ```
+   DB_HOST=localhost
+   DB_PORT=3306
+   DB_USER=root
+   DB_PASSWORD=
+   DB_NAME=personal_tracker_db
+   ```
+
+### Step 4: Initialize Database
+
+**Option A: Setup with Sample Data (Recommended for Testing)**
 ```bash
-pip install -r requirements_simple.txt
+# Create database tables and categories
+python setup_mysql_database.py
+
+# Add sample data (4 demo users with 6 months of transactions)
+python add_dummy_data.py
 ```
 
-### **Step 4: Database Setup**
-
-#### **Option A: Automatic Setup (Recommended)**
+**Option B: Import Pre-populated Database**
 ```bash
-# Create MySQL database and user
+# Import the provided SQL file
+mysql -u root -p personal_tracker_db < database/personal_finance_db.sql
+```
+
+### Step 5: Run the Application
+```bash
+python app.py
+```
+
+The application will start at: **http://localhost:5000**
+
+## 👤 Demo User Credentials
+
+After running `add_dummy_data.py`, you can login with:
+
+| Username | Password | Description |
+|----------|----------|-------------|
+| demo | demo123 | Demo user with sample data |
+| john_doe | password123 | Additional test user |
+| jane_smith | password123 | Additional test user |
+| alice_wilson | password123 | Additional test user |
+
+## 📁 Project Structure
+
+```
+personal-finance-management/
+├── app.py                      # Main application entry point
+├── config.py                   # Configuration settings
+├── requirements.txt            # Python dependencies
+├── .env                        # Environment variables
+│
+├── models/                     # Database models
+│   └── __init__.py            # User, Category, Expense, Income models
+│
+├── views/                      # Application routes/controllers
+│   ├── auth.py                # Authentication routes
+│   ├── dashboard.py           # Dashboard routes
+│   ├── transactions.py        # Income/Expense management
+│   └── reports.py             # Reports and data export
+│
+├── utils/                      # Utility modules
+│   ├── ml_predictor.py        # ML expense prediction
+│   ├── visualization.py       # Chart generation
+│   ├── data_export.py         # CSV export functionality
+│   └── matplotlib_charts.py   # Advanced charting
+│
+├── templates/                  # HTML templates
+│   ├── base.html              # Base template
+│   ├── index.html             # Landing page
+│   ├── login.html             # Login page
+│   ├── register.html          # Registration page
+│   ├── dashboard.html         # Main dashboard
+│   ├── expenses.html          # Expense list
+│   ├── add_expense.html       # Add/Edit expense
+│   ├── incomes.html           # Income list
+│   ├── add_income.html        # Add/Edit income
+│   ├── reports.html           # Financial reports
+│   └── errors/                # Error pages (400, 403, 404, 500)
+│
+├── static/                     # Static files
+│   ├── css/
+│   │   └── style.css          # Custom styles
+│   └── js/
+│       ├── main.js            # Main JavaScript
+│       └── form-validation.js # Form validation
+│
+├── database/                   # Database files
+│   └── personal_finance_db.sql # Database export
+│
+├── setup_mysql_database.py     # Database setup script
+├── add_dummy_data.py           # Sample data generator
+├── database_export.py          # Database export utility
+└── README.md                   # This file
+```
+
+## 🚀 Features
+
+### 1. User Management
+- User registration with email validation
+- Secure login/logout with password hashing
+- Session management
+- User profile with transaction history
+
+### 2. Transaction Management
+- Add, edit, and delete income entries
+- Add, edit, and delete expense entries
+- Categorize transactions (Food, Transport, Bills, etc.)
+- Date-based transaction filtering
+
+### 3. Dashboard
+- Total income, expense, and balance overview
+- Expense breakdown by category (pie chart)
+- Income vs Expense trend analysis
+- Recent transactions display
+- ML-powered next month expense prediction
+
+### 4. Reports & Analytics
+- Monthly financial summaries
+- Yearly financial comparisons
+- Category-wise spending analysis
+- Income and expense charts
+- Export data to CSV format
+
+### 5. Machine Learning
+- Linear regression-based expense prediction
+- Historical data analysis
+- Category-based spending patterns
+- Seasonal trend detection
+
+## 📊 Database Schema
+
+### Tables:
+1. **user** - User accounts
+2. **category** - Income and expense categories
+3. **expense** - Expense transactions
+4. **income** - Income transactions
+
+### Relationships:
+- Each user can have multiple expenses and incomes
+- Each transaction belongs to one category
+- Categories are shared across all users
+
+## 🔧 Utility Scripts
+
+### Setup Database
+```bash
 python setup_mysql_database.py
 ```
+Creates database, tables, and default categories.
 
-#### **Option B: Manual MySQL Setup**
-1. Open MySQL Command Line or phpMyAdmin
-2. Create database:
-```sql
-CREATE DATABASE personal_tracker_db;
-CREATE USER 'finance_user'@'localhost' IDENTIFIED BY 'finance_password_123';
-GRANT ALL PRIVILEGES ON personal_tracker_db.* TO 'finance_user'@'localhost';
-FLUSH PRIVILEGES;
-```
-
-### **Step 5: Environment Configuration**
-Create `.env` file:
-```env
-SECRET_KEY=your-super-secret-key-here
-DB_USER=finance_user
-DB_PASSWORD=finance_password_123
-DB_HOST=localhost
-DB_PORT=3306
-DB_NAME=personal_tracker_db
-```
-
-### **Step 6: Initialize Database**
+### Add Sample Data
 ```bash
-python app.py
-# This will create all tables automatically
+python add_dummy_data.py
 ```
+Generates 4 demo users with 6 months of realistic transaction data.
 
----
-
-## 🎯 **Running the Application**
-
-### **Start the Server:**
+### Export Database
 ```bash
-python app.py
+python database_export.py
 ```
+Exports the database to `database/personal_finance_db.sql`.
 
-### **Access the Application:**
-- Open browser and go to: `http://127.0.0.1:5000`
-- Create new account or login
-
----
-
-## 📊 **Creating Sample Data**
-
-### **Option 1: Automatic Demo Data**
+### Import Database
 ```bash
-python create_simple_demo.py
+python database_export.py import
 ```
-This creates:
-- Demo user account (username: `demo`, password: `demo123`)
-- Sample income and expense transactions
-- Various categories
+Imports database from the SQL file.
 
-### **Option 2: Manual Data Entry**
-1. Register new account at `/register`
-2. Login to dashboard
-3. Add income entries: `Salary`, `Business`, `Freelance`
-4. Add expense entries: `Food`, `Transport`, `Bills`, `Entertainment`
+## 🎨 User Interface
 
-### **Option 3: Create Admin User**
-```bash
-python create_admin_user.py
-```
-
----
-
-## 🧠 **Machine Learning Prediction**
-
-### **How It Works:**
-- **Data Collection**: Analyzes your historical expenses
-- **Feature Engineering**: Time trends, seasonality, category patterns
-- **ML Model**: Scikit-learn Linear Regression
-- **Smart Prediction**: Forecasts next month's expenses
-
-### **Prediction Accuracy:**
-- **Minimum Data**: 3 expenses for basic prediction
-- **Better Results**: 2-3 months of consistent data
-- **Best Performance**: 6+ months with regular entries
-
-### **View Predictions:**
-- Login to dashboard
-- See "Predicted Next Month" card
-- Updates automatically as you add more data
-
----
-
-## 📁 **Project Structure**
-
-```
-personal-finance-app/
-├── app.py                 # Main Flask application
-├── requirements_simple.txt # Python dependencies
-├── .env                   # Environment variables (create this)
-├── README.md             # This file
-│
-├── templates/            # HTML templates
-│   ├── base.html
-│   ├── dashboard.html
-│   ├── login.html
-│   ├── register.html
-│   ├── expenses.html
-│   ├── incomes.html
-│   ├── reports.html
-│   └── add_expense.html
-│
-├── static/               # CSS, JS, Images
-│   ├── css/
-│   │   └── style.css    # Professional styling
-│   └── js/
-│       ├── main.js
-│       └── form-validation.js
-│
-├── instance/             # Database files (auto-created)
-├── utils/               # Utility functions
-└── setup files/        # Database setup scripts
-```
-
----
-
-## 🔧 **Configuration Options**
-
-### **Database Settings (.env file):**
-```env
-DB_USER=your_mysql_username
-DB_PASSWORD=your_mysql_password  
-DB_HOST=localhost
-DB_PORT=3306
-DB_NAME=personal_tracker_db
-```
-
-### **Security Settings:**
-```env
-SECRET_KEY=your-unique-secret-key-for-session-security
-```
-
----
-
-## 🚀 **Deployment**
-
-### **For Development:**
-```bash
-python app.py
-# Runs on http://127.0.0.1:5000
-```
-
-### **For Production:**
-```bash
-pip install gunicorn
-gunicorn -w 4 -b 0.0.0.0:5000 app:app
-```
-
-### **Docker Deployment:**
-```dockerfile
-FROM python:3.9-slim
-WORKDIR /app
-COPY requirements_simple.txt .
-RUN pip install -r requirements_simple.txt
-COPY . .
-EXPOSE 5000
-CMD ["python", "app.py"]
-```
-
----
-
-## 📝 **API Endpoints**
-
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/` | GET | Home page |
-| `/register` | GET, POST | User registration |
-| `/login` | GET, POST | User login |
-| `/dashboard` | GET | Main dashboard with ML predictions |
-| `/expenses` | GET | View all expenses |
-| `/add_expense` | GET, POST | Add new expense |
-| `/edit_expense/<id>` | GET, POST | Edit expense |
-| `/delete_expense/<id>` | GET | Delete expense |
-| `/incomes` | GET | View all income |
-| `/reports` | GET | Financial reports |
-| `/export_data` | GET | Download CSV export |
-
----
-
-## 🤝 **Contributing**
-
-1. Fork the repository
-2. Create feature branch: `git checkout -b feature/new-feature`
-3. Commit changes: `git commit -m 'Add new feature'`
-4. Push to branch: `git push origin feature/new-feature`
-5. Submit pull request
-
----
-
-## 🐛 **Troubleshooting**
-
-### **Common Issues:**
-
-#### **MySQL Connection Error:**
-```bash
-# Check MySQL service is running
-# Windows: Services → MySQL80
-# Linux: sudo systemctl start mysql
-```
-
-#### **Permission Error:**
-```bash
-# Make sure MySQL user has proper permissions
-GRANT ALL PRIVILEGES ON personal_tracker_db.* TO 'finance_user'@'localhost';
-```
-
-#### **Module Import Error:**
-```bash
-# Reinstall dependencies
-pip install -r requirements_simple.txt
-```
-
-#### **Port Already in Use:**
-```bash
-# Change port in app.py
-app.run(debug=True, host='0.0.0.0', port=5001)
-```
-
----
-
-## 📊 **Sample Screenshots**
-
-### **Dashboard:**
-- Financial overview with ML predictions
+The application features a modern, responsive design with:
+- Clean and intuitive navigation
+- Mobile-friendly layout
 - Interactive charts and graphs
-- Recent transactions summary
+- Color-coded categories
+- Real-time form validation
+- Success/error notifications
 
-### **Expense Management:**
-- Add/Edit/Delete expenses
-- Category-wise organization
-- Date filtering and search
+## 🔐 Security Features
 
-### **Reports:**
-- Monthly and yearly analysis
-- Category breakdowns
-- Export functionality
+- Password hashing using Werkzeug security
+- Session-based authentication
+- CSRF protection
+- SQL injection prevention (SQLAlchemy ORM)
+- Secure cookie handling
+- Input validation and sanitization
+
+## 📈 Machine Learning Model
+
+The application uses a Linear Regression model to predict next month's expenses based on:
+- Historical spending patterns
+- Category-based trends
+- Monthly averages
+- Seasonal variations
+
+## 🐛 Troubleshooting
+
+### Database Connection Error
+- Ensure MySQL server is running
+- Check `.env` file for correct credentials
+- Verify database exists: `SHOW DATABASES;`
+
+### Import Error
+- Install missing packages: `pip install -r requirements.txt`
+- Use Python 3.10 or higher
+
+### Port Already in Use
+- Change port in `app.py`: `app.run(port=5001)`
+- Or stop the process using port 5000
+
+## 📝 Development Notes
+
+### Adding New Features
+1. Create new routes in `views/` directory
+2. Add corresponding templates in `templates/`
+3. Update models in `models/__init__.py` if needed
+4. Add utility functions in `utils/`
+
+### Database Migrations
+After modifying models:
+```python
+from app import app, db
+with app.app_context():
+    db.create_all()
+```
+
+## 📄 License
+
+This project is submitted as a Final Year Project (FYP) for educational purposes.
+
+## 👨‍💻 Author
+
+**Muhammad Sami**  
+Virtual University of Pakistan  
+Final Year Project - 2026
+
+## 📧 Support
+
+For any issues or questions regarding this project, please refer to the documentation or contact through the university portal.
 
 ---
 
-## 📄 **License**
-
-MIT License - see LICENSE file for details.
-
----
-
-## 👨‍💻 **Author**
-
-**Personal Finance App with ML Prediction**
-- Built with Flask, MySQL, and Scikit-learn
-- Professional UI with corporate design
-- Real-time ML expense forecasting
-
----
-
-## 🙏 **Acknowledgments**
-
-- **Flask** - Web framework
-- **Scikit-learn** - Machine learning library
-- **Bootstrap** - UI components
-- **Chart.js** - Data visualization
-- **Inter & Poppins** - Professional fonts
-
----
-
-## 📞 **Support**
-
-For support and questions:
-- Create an issue on GitHub
-- Check troubleshooting section above
-- Ensure all dependencies are installed correctly
-
-**Happy Financial Management! 💰📊🚀**
+**Note**: This application includes sample data for demonstration purposes. The database export file contains demo users and transactions for testing all features of the system.

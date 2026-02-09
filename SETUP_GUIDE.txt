@@ -1,0 +1,239 @@
+================================================================================
+EASY SETUP GUIDE - PERSONAL FINANCE MANAGEMENT SYSTEM
+================================================================================
+
+Follow these simple steps to setup and run the application with dummy data.
+
+================================================================================
+STEP 1: START MYSQL SERVER
+================================================================================
+
+□ If using XAMPP:
+  - Open XAMPP Control Panel
+  - Click "Start" for Apache and MySQL
+  - Wait for green indicators
+
+□ If using Laragon:
+  - Open Laragon
+  - Click "Start All"
+  - MySQL will start automatically
+
+□ Verify: MySQL should be running (check control panel)
+
+================================================================================
+STEP 2: INSTALL PYTHON DEPENDENCIES
+================================================================================
+
+□ Open Command Prompt (Windows) or Terminal (Mac/Linux)
+
+□ Navigate to project folder:
+  cd path\to\personal-finance-management
+
+□ Run this command:
+  pip install -r requirements.txt
+
+□ Wait for installation (1-2 minutes)
+
+□ You should see "Successfully installed..." messages
+
+================================================================================
+STEP 3: SETUP DATABASE AND ADD DUMMY DATA
+================================================================================
+
+In the same terminal/command prompt, run these TWO commands:
+
+Command 1 - Create Database:
+----------------------------
+python setup_mysql_database.py
+
+What you'll see:
+  ✅ Database 'personal_tracker_db' created
+  ✅ Database tables created successfully
+  ✅ Created 14 default categories
+
+Command 2 - Add Dummy Data:
+----------------------------
+python add_dummy_data.py
+
+What you'll see:
+  ✅ Created 4 users
+  ✅ Created 1,400+ expenses
+  ✅ Created 65+ incomes
+  ✅ Total 1,459 transactions
+
+This gives you 4 demo users with 6 months of realistic financial data!
+
+================================================================================
+STEP 4: RUN THE APPLICATION
+================================================================================
+
+In the same terminal, run:
+
+python app.py
+
+You will see output like:
+  * Running on http://127.0.0.1:5000
+  * Running on http://192.168.x.x:5000
+
+IMPORTANT: Keep this terminal window OPEN (don't close it!)
+
+================================================================================
+STEP 5: ACCESS THE APPLICATION
+================================================================================
+
+□ Open your web browser (Chrome, Firefox, Edge)
+
+□ Go to this address:
+  http://localhost:5000
+
+□ You should see the Login page
+
+□ Login with demo credentials:
+  Username: demo
+  Password: demo123
+
+□ After login, you'll see:
+  - Dashboard with charts and graphs
+  - Recent transactions
+  - Financial summary
+  - ML-based expense predictions
+
+================================================================================
+SUCCESS! APPLICATION IS RUNNING
+================================================================================
+
+You can now:
+✓ View Dashboard with charts
+✓ Browse Expenses (1,400+ sample transactions)
+✓ Browse Incomes (65+ sample transactions)
+✓ Add new expenses/income
+✓ View Reports and analytics
+✓ Export data to CSV
+✓ Test ML expense predictions
+
+To STOP the application:
+- Press CTRL+C in the terminal window
+
+To START again later:
+- Run: python app.py
+
+================================================================================
+DEMO USERS AVAILABLE
+================================================================================
+
+User 1: demo / demo123
+User 2: john_doe / password123
+User 3: jane_smith / password123
+User 4: alice_wilson / password123
+
+All users have 6 months of realistic financial data!
+
+================================================================================
+ALTERNATIVE: IMPORT DATABASE DIRECTLY
+================================================================================
+
+If the above method doesn't work, try this:
+
+1. Start MySQL server (XAMPP/Laragon)
+
+2. Install dependencies:
+   pip install -r requirements.txt
+
+3. Import database using MySQL command:
+   mysql -u root -p personal_tracker_db < database/personal_finance_db.sql
+   
+   (Press Enter when asked for password - leave blank for default setup)
+
+4. Run application:
+   python app.py
+
+5. Open browser: http://localhost:5000
+
+6. Login: demo / demo123
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+Problem: "No module named 'flask'"
+Solution: Run: pip install -r requirements.txt
+
+Problem: "Can't connect to MySQL server"
+Solution: Ensure MySQL is running in XAMPP/Laragon
+
+Problem: "Database doesn't exist"
+Solution: Run: python setup_mysql_database.py
+
+Problem: "No transactions showing"
+Solution: Run: python add_dummy_data.py
+
+Problem: "Port 5000 already in use"
+Solution: Close other programs using port 5000, or change port in app.py
+
+================================================================================
+WHAT'S INCLUDED WITH DUMMY DATA
+================================================================================
+
+✓ 4 Complete User Accounts
+✓ 14 Transaction Categories (Food, Transport, Salary, etc.)
+✓ 1,394 Expense Transactions
+✓ 65 Income Transactions
+✓ 6 Months of Financial History
+✓ Realistic transaction amounts and descriptions
+✓ All features working and testable
+
+================================================================================
+VERIFICATION CHECKLIST
+================================================================================
+
+After setup, verify everything works:
+
+□ Can you login with demo/demo123?
+□ Do you see Dashboard with pie charts?
+□ Are there transactions in Expenses page?
+□ Are there transactions in Incomes page?
+□ Do Reports show graphs and data?
+□ Can you add a new expense?
+□ Can you export data to CSV?
+
+If YES to all: ✓ Setup Complete and Successful!
+
+================================================================================
+FOR SUBMISSION
+================================================================================
+
+Your project is ready to submit with:
+✓ Complete working application
+✓ 4 demo users with realistic data
+✓ Full database (1,400+ transactions)
+✓ All features functional
+✓ Professional GitHub-style UI
+✓ Clean codebase
+
+Just compress the folder to ZIP/RAR and upload to VULMS!
+
+================================================================================
+QUICK COMMAND REFERENCE
+================================================================================
+
+Setup Database:
+  python setup_mysql_database.py
+
+Add Dummy Data:
+  python add_dummy_data.py
+
+Run Application:
+  python app.py
+
+Export Database:
+  python database_export.py
+
+Access Application:
+  http://localhost:5000
+
+Login:
+  demo / demo123
+
+================================================================================
+END OF SETUP GUIDE
+================================================================================
